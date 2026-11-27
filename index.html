@@ -1,282 +1,336 @@
+
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-  Este arquivo é o seu site inteiro. Ele tem três partes:
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
-  <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG e sua história</title>
 
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto astronomia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-  <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
+        body {
+            background: #111014;
+            color: #e6e0d5;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+        }
 
-        quem { propriedade: valor; }
+        /* CABEÇALHO */
 
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
+        header {
+            min-height: 350px;
+            background:
+                linear-gradient(rgba(10,8,12,.65), rgba(10,8,12,.95)),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600');
+            background-position: center;
+            background-size: cover;
 
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid #a47b38;
+        }
 
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.3rem, 6vw, 4rem);
+            color: #d9b66d;
+            text-shadow: 0 0 20px #000;
+        }
 
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
-    body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escreva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
+        header p {
+            color: #ddd0b9;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
 
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
-      font-family: "Trebuchet MS", Verdana, sans-serif;
+        /* MENU */
 
-      /* Espaço entre a borda da tela e o cartão. */
-      padding: 24px 16px;
+        nav {
+            background: #1c1920;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            border-bottom: 1px solid #57452b;
+        }
 
-      /* Tira a margem que o navegador põe sozinho. */
-      margin: 0;
+        nav a {
+            color: #d9b66d;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
 
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
+        nav a:hover {
+            color: white;
+        }
 
+        /* CONTEÚDO */
 
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
-    main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: #fff8e7;
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 25px;
+        }
 
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
+        section {
+            margin-bottom: 65px;
+        }
 
-      /* Espaço entre a borda do cartão e o texto de dentro. */
-      padding: 32px 24px;
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #d9b66d;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #57452b;
+            padding-bottom: 12px;
+        }
 
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
-      border-radius: 24px;
+        .texto {
+            background: #1c1920;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #39313b;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+        }
 
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
-      max-width: 640px;
+        .texto p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
 
-      /* "auto" nas laterais centraliza o cartão na tela. */
-      margin: 24px auto;
+        /* SISTEMAS */
 
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
-      line-height: 1.5;
-    }
+        .sistemas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
 
+        .card {
+            background: #1c1920;
+            border: 1px solid #51402c;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .3s;
+        }
 
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
-      text-align: center;
-      margin: 0;
-    }
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #d9b66d;
+            box-shadow: 0 8px 25px rgba(0,0,0,.4);
+        }
 
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #100e12;
+            padding: 10px;
+        }
 
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
-    h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
+        .card-content {
+            padding: 20px;
+        }
 
-      /* ✏️ TROQUE: o tamanho do título. */
-      font-size: 40px;
+        .card h3 {
+            color: #d9b66d;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
 
-      /* center = no meio · left = à esquerda · right = à direita */
-      text-align: center;
-      margin: 8px 0 16px;
+        .card p {
+            font-size: .9rem;
+            color: #c9c1b6;
+            text-align: justify;
+        }
 
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
-      line-height: 1.2;
-    }
+        /* CURIOSIDADE */
 
+        .curiosidade {
+            background: linear-gradient(135deg, #292019, #1c1920);
+            border-left: 4px solid #d9b66d;
+            padding: 25px;
+            border-radius: 8px;
+        }
 
-    /* ----- OS PARÁGRAFOS (p) ----- */
-    p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
-    }
+        .curiosidade h3 {
+            font-family: 'Cinzel', serif;
+            color: #d9b66d;
+            margin-bottom: 12px;
+        }
 
+        /* RODAPÉ */
 
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
-    .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 32px 0 12px;
-    }
+        footer {
+            background: #1c1920;
+            border-top: 1px solid #57452b;
+            text-align: center;
+            padding: 25px;
+            color: #958b7d;
+            font-size: 13px;
+        }
 
+        @media (max-width: 600px) {
+            main {
+                padding: 35px 15px;
+            }
 
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
-      list-style: none;
-      padding: 0;
-    }
+            .texto {
+                padding: 20px;
+            }
 
-
-    /* ----- CADA ITEM DA LISTA (li) ----- */
-    li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
-
-      font-size: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-
-      /* Espaço entre um item e outro. */
-      margin-bottom: 10px;
-    }
-
-
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
-    .rodape {
-      font-size: 16px;
-      text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
-    }
-  </style>
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
 
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
+    <header>
+        <h1>RPG e sua história</h1>
+        <p>UM UNIVERSO DE IMAGINAÇÃO, ESCOLHAS E AVENTURAS</p>
+    </header>
 
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
+    <nav>
+        <a href="#oque">O que é RPG?</a>
+        <a href="#fama">Popularidade</a>
+        <a href="#sistemas">Sistemas famosos</a>
+    </nav>
 
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
-  <main>
+    <main>
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🔭</p>
+        <section id="oque">
+            <h2>O que é RPG?</h2>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto astronomia</h1>
+            <div class="texto">
+                <p>O RPG (Role-Playing Game) é um jogo de interpretação de personagens, no qual os participantes assumem papéis dentro de um universo fictício e participam de uma história construída coletivamente.</p>
 
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
-    <p>
-      Eu adoro olhar o céu à noite. Gosto de descobrir
-      o nome das estrelas e de imaginar como seria viajar até outro planeta.
-    </p>
+                <p>Durante o jogo, cada pessoa cria e interpreta seu próprio personagem, definindo características como personalidade, aparência, habilidades, passado e objetivos. A partir disso, os jogadores interagem entre si, exploram o mundo, enfrentam desafios e tomam decisões que podem influenciar diretamente o desenvolvimento da história.</p>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+                <p>Geralmente, existe um mestre, responsável por narrar os acontecimentos, apresentar situações, interpretar personagens secundários e conduzir a aventura. Os demais participantes são responsáveis pelas ações e decisões de seus próprios personagens.</p>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
-    <ul>
-      <li>🪐 Ver os anéis de Saturno no telescópio</li>
-      <li>🌑 Acompanhar as fases da Lua</li>
-      <li>🚀 Assistir a lançamentos de foguetes ao vivo</li>
-    </ul>
+                <p>Uma das partes mais interessantes do RPG é a liberdade. Não existe necessariamente um caminho certo ou uma história com final definido. Cada escolha pode trazer consequências, abrir novas possibilidades e criar acontecimentos inesperados.</p>
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um aplicativo que mostra quais planetas
-      dá para ver no céu em cada noite.
-    </p>
+                <p>Também existem diferentes estilos e temáticas de RPG, como fantasia medieval, terror, investigação, ficção científica, romance e muitos outros. Cada universo possui suas próprias regras, ambientações e possibilidades.</p>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
+                <p>Acima de tudo, o RPG é uma experiência de criatividade, interpretação e interação. Mais do que vencer ou perder, o objetivo é construir histórias, desenvolver personagens e se divertir vivendo aventuras que ganham forma através da imaginação de todos os participantes.</p>
+            </div>
+        </section>
 
-  </main>
+        <section id="fama">
+            <h2>Por que está tão famoso recentemente?</h2>
 
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
+            <div class="texto">
+                <p>O RPG ganhou muita popularidade recentemente porque as pessoas estão cada vez mais interessadas em experiências que vão além de simplesmente jogar: elas querem criar histórias, interpretar personagens e interagir com outras pessoas de maneira criativa.</p>
 
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
+                <p>Um dos principais motivos é a influência das redes sociais, principalmente TikTok, YouTube e Twitch, onde vídeos de campanhas, personagens, cenas emocionantes e momentos engraçados acabam despertando a curiosidade de quem nunca teve contato com RPG.</p>
 
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
-  <script>
-    // Aqui o robô guarda o seu site do jeito que ele está agora.
-    let versaoGuardada = null;
+                <p>Outro fator importante é a popularização dos RPGs de mesa transmitidos pela internet, como campanhas de criadores de conteúdo. Essas produções mostram que o RPG pode envolver drama, comédia, suspense, ação e até histórias extremamente emocionantes.</p>
 
-    // A tarefa do robô: buscar o site de novo e comparar.
-    async function conferir() {
-      try {
-        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
-        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
-        const versaoNova = await resposta.text();
+                <p>Além disso, o RPG permite que as pessoas desenvolvam seus personagens ao longo do tempo, criem vínculos com outros jogadores e participem de comunidades com interesses em comum. Isso faz com que a experiência seja muito mais envolvente do que parece à primeira vista.</p>
 
-        if (versaoGuardada === null) {
-          versaoGuardada = versaoNova;   // primeira vez: só guarda
-        } else if (versaoNova !== versaoGuardada) {
-          location.reload();             // mudou: recarrega a página
-        }
-      } catch (erro) {
-        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
-      }
-    }
+                <p>Um grande exemplo desse crescimento no Brasil é Ordem Paranormal, criado por Cellbit, que ajudou a apresentar o RPG para milhares de pessoas e mostrou o potencial desse tipo de entretenimento.</p>
 
-    // Só liga o robô quando o site está no ar (endereço com http).
-    if (location.protocol.startsWith('http')) {
-      conferir();
-      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
-    }
-  </script>
+                <p>No fim, o RPG ficou popular porque une algo que muitas pessoas procuram: diversão, liberdade criativa, amizades e a oportunidade de viver histórias incríveis sem precisar sair da própria imaginação.</p>
+            </div>
+        </section>
+
+        <section id="sistemas">
+            <h2>Sistemas de RPG famosos</h2>
+
+            <div class="sistemas">
+
+                <article class="card">
+                    <img src="d&d.jpg" alt="Fantasia e aventura">
+                    <div class="card-content">
+                        <h3>Dungeons & Dragons (D&D)</h3>
+                        <p>Um dos sistemas mais conhecidos do mundo. É focado em fantasia medieval, com magias, dragões, monstros, exploração e aventuras épicas.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="OP.jpg" alt="Atmosfera sombria e paranormal">
+                    <div class="card-content">
+                        <h3>Ordem Paranormal RPG</h3>
+                        <p>Criado por Cellbit, mistura investigação, suspense e terror sobrenatural. Os personagens enfrentam criaturas e fenômenos paranormais.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="COC.jpg" alt="Mistério e horror">
+                    <div class="card-content">
+                        <h3>Call of Cthulhu</h3>
+                        <p>Inspirado nas obras de H. P. Lovecraft, é conhecido por suas histórias de investigação, mistério, horror e criaturas incompreensíveis.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="Vmp.png" alt="Atmosfera gótica">
+                    <div class="card-content">
+                        <h3>Vampiro: A Máscara</h3>
+                        <p>Um RPG de horror gótico no qual os jogadores interpretam vampiros, lidando com conflitos políticos, segredos e a luta contra a própria humanidade.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="T20.jpg" alt="Fantasia medieval">
+                    <div class="card-content">
+                        <h3>Tormenta20</h3>
+                        <p>Um sistema brasileiro de fantasia medieval, com deuses, monstros, magia, aventuras e um universo próprio bastante desenvolvido.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="CybRed.jpg" alt="Cidade futurista">
+                    <div class="card-content">
+                        <h3>Cyberpunk RED</h3>
+                        <p>Ambientado em um futuro tecnológico e caótico, com implantes cibernéticos, megacorporações, hackers e muita ação.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="gurps.jpg" alt="Universo de fantasia">
+                    <div class="card-content">
+                        <h3>GURPS</h3>
+                        <p>Um sistema bastante versátil, que permite criar aventuras em praticamente qualquer cenário ou gênero, desde fantasia até ficção científica.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section>
+            <div class="curiosidade">
+                <h3>✦ Você sabia?</h3>
+
+                <p>O sistema é basicamente o conjunto de regras que determina como o RPG funciona. Ele define, por exemplo, como realizar testes de habilidade, resolver combates, calcular danos e determinar se uma ação foi bem-sucedida.</p>
+
+                <p>Ou seja, dois RPGs podem contar histórias completamente diferentes, mesmo que ambos sejam jogados da mesma maneira, com dados, personagens e um mestre narrando a aventura.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>RPG e sua história • Um mundo onde a imaginação não tem limites.</p>
+    </footer>
+
 </body>
 </html>
