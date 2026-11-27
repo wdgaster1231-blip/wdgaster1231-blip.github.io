@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,10 +20,10 @@
             color: #e6e0d5;
             font-family: 'Poppins', sans-serif;
             line-height: 1.8;
+            overflow-x: hidden;
         }
 
         /* CABEÇALHO */
-
         header {
             min-height: 350px;
             background:
@@ -56,7 +55,6 @@
         }
 
         /* MENU */
-
         nav {
             background: #1c1920;
             padding: 15px;
@@ -65,6 +63,9 @@
             flex-wrap: wrap;
             gap: 25px;
             border-bottom: 1px solid #57452b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         nav a {
@@ -79,7 +80,6 @@
         }
 
         /* CONTEÚDO */
-
         main {
             max-width: 1100px;
             margin: auto;
@@ -112,12 +112,30 @@
             text-align: justify;
         }
 
-        /* SISTEMAS */
+        .texto ul {
+            margin: 15px 0 20px 25px;
+            color: #ddd0b9;
+        }
 
+        .texto li {
+            margin-bottom: 8px;
+        }
+
+        .texto strong {
+            color: #d9b66d;
+        }
+
+        /* SISTEMAS (CARDS CLICÁVEIS) */
         .sistemas {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .card {
@@ -126,12 +144,15 @@
             border-radius: 12px;
             overflow: hidden;
             transition: .3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
-        .card:hover {
+        .card-link:hover .card {
             transform: translateY(-7px);
             border-color: #d9b66d;
-            box-shadow: 0 8px 25px rgba(0,0,0,.4);
+            box-shadow: 0 8px 25px rgba(217, 182, 109, 0.25);
         }
 
         .card img {
@@ -144,6 +165,10 @@
 
         .card-content {
             padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .card h3 {
@@ -157,10 +182,19 @@
             font-size: .9rem;
             color: #c9c1b6;
             text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .saiba-mais {
+            font-size: 0.85rem;
+            color: #d9b66d;
+            font-weight: 500;
+            text-align: right;
+            display: block;
+            margin-top: auto;
         }
 
         /* CURIOSIDADE */
-
         .curiosidade {
             background: linear-gradient(135deg, #292019, #1c1920);
             border-left: 4px solid #d9b66d;
@@ -174,8 +208,221 @@
             margin-bottom: 12px;
         }
 
-        /* RODAPÉ */
+        .curiosidade p {
+            margin-bottom: 10px;
+        }
 
+        /* =========================================
+           BOTÃO FLUTUANTE E PAINEL DE DADOS (DRAWER)
+           ========================================= */
+        .btn-dados-flutuante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #d9b66d;
+            color: #111014;
+            border: 2px solid #fff3d6;
+            border-radius: 50px;
+            padding: 14px 22px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-dados-flutuante:hover {
+            transform: scale(1.05);
+            background: #ebd094;
+        }
+
+        /* Fundo escuro ao abrir o painel */
+        .overlay-dados {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay-dados.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Gaveta lateral direita */
+        .painel-dados {
+            position: fixed;
+            top: 0;
+            right: -380px; /* Escondido fora da tela */
+            width: 100%;
+            max-width: 360px;
+            height: 100vh;
+            background: #1c1920;
+            border-left: 2px solid #a47b38;
+            z-index: 1000;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .painel-dados.aberto {
+            right: 0;
+        }
+
+        .painel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #57452b;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .painel-header h3 {
+            font-family: 'Cinzel', serif;
+            color: #d9b66d;
+            font-size: 1.4rem;
+        }
+
+        .btn-fechar {
+            background: transparent;
+            border: none;
+            color: #c9c1b6;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .btn-fechar:hover {
+            color: #d9b66d;
+        }
+
+        /* Área de resultado */
+        .visor-resultado {
+            background: #111014;
+            border: 1px solid #51402c;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dado-escolhido {
+            font-size: 0.85rem;
+            color: #958b7d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .numero-sorteado {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #d9b66d;
+            margin-top: 5px;
+            transition: transform 0.15s ease;
+        }
+
+        .numero-sorteado.animar {
+            transform: scale(1.25);
+            color: #ffffff;
+        }
+
+        /* Grade de botões dos dados */
+        .grid-dados {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-dado {
+            background: #27222d;
+            color: #e6e0d5;
+            border: 1px solid #57452b;
+            border-radius: 8px;
+            padding: 15px 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-dado:hover {
+            background: #d9b66d;
+            color: #111014;
+            border-color: #d9b66d;
+            transform: translateY(-2px);
+        }
+
+        .btn-dado:active {
+            transform: translateY(0);
+        }
+
+        /* Histórico de rolagens */
+        .historico-box {
+            margin-top: auto;
+            border-top: 1px solid #39313b;
+            padding-top: 15px;
+        }
+
+        .historico-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: #958b7d;
+        }
+
+        .btn-limpar {
+            background: none;
+            border: none;
+            color: #d9b66d;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .lista-historico {
+            list-style: none;
+            max-height: 140px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+
+        .lista-historico li {
+            padding: 6px 10px;
+            background: #141217;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            border-left: 3px solid #a47b38;
+        }
+
+        /* RODAPÉ */
         footer {
             background: #1c1920;
             border-top: 1px solid #57452b;
@@ -196,6 +443,13 @@
 
             nav {
                 gap: 15px;
+            }
+
+            .btn-dados-flutuante {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 18px;
+                font-size: 0.9rem;
             }
         }
     </style>
@@ -220,17 +474,17 @@
             <h2>O que é RPG?</h2>
 
             <div class="texto">
-                <p>O RPG (Role-Playing Game) é um jogo de interpretação de personagens, no qual os participantes assumem papéis dentro de um universo fictício e participam de uma história construída coletivamente.</p>
+                <p><strong>RPG</strong> é a sigla em inglês para <em>Role-Playing Game</em>, que significa <strong>"Jogo de Interpretação de Papéis"</strong>. Na prática, funciona como um teatro improvisado combinado com um jogo de tabuleiro: os participantes criam personagens fictícios e constroem uma história juntos, passo a passo.</p>
 
-                <p>Durante o jogo, cada pessoa cria e interpreta seu próprio personagem, definindo características como personalidade, aparência, habilidades, passado e objetivos. A partir disso, os jogadores interagem entre si, exploram o mundo, enfrentam desafios e tomam decisões que podem influenciar diretamente o desenvolvimento da história.</p>
+                <p>Para entender como uma partida funciona, basta conhecer os dois papéis principais da mesa:</p>
+                <ul>
+                    <li><strong>Os Jogadores:</strong> Cada participante cria seu próprio herói ou protagonista — definindo nome, aparência, personalidade, história de origem e habilidades especiais. Durante o jogo, eles decidem o que seus personagens falam e fazem.</li>
+                    <li><strong>O Mestre (ou Narrador):</strong> É o juiz e contador de histórias do grupo. Ele descreve os cenários, controla os monstros e personagens secundários, apresenta os desafios e decide o resultado das ações dos jogadores.</li>
+                </ul>
 
-                <p>Geralmente, existe um mestre, responsável por narrar os acontecimentos, apresentar situações, interpretar personagens secundários e conduzir a aventura. Os demais participantes são responsáveis pelas ações e decisões de seus próprios personagens.</p>
+                <p><strong>Como as decisões funcionam?</strong> Diferente de um videogame ou livro, no RPG não existe um roteiro fixo. Se o grupo encontra uma porta trancada, um jogador pode tentar arrombá-la, outro pode procurar a chave e um terceiro pode tentar usar magia. Para saber se a tentativa deu certo ou errado, utilizam-se <strong>dados</strong> (como o famoso d20) somados às habilidades da ficha do personagem.</p>
 
-                <p>Uma das partes mais interessantes do RPG é a liberdade. Não existe necessariamente um caminho certo ou uma história com final definido. Cada escolha pode trazer consequências, abrir novas possibilidades e criar acontecimentos inesperados.</p>
-
-                <p>Também existem diferentes estilos e temáticas de RPG, como fantasia medieval, terror, investigação, ficção científica, romance e muitos outros. Cada universo possui suas próprias regras, ambientações e possibilidades.</p>
-
-                <p>Acima de tudo, o RPG é uma experiência de criatividade, interpretação e interação. Mais do que vencer ou perder, o objetivo é construir histórias, desenvolver personagens e se divertir vivendo aventuras que ganham forma através da imaginação de todos os participantes.</p>
+                <p>Os cenários são infinitos: podem se passar em mundos de fantasia medieval, investigações de terror, futuros distópicos ou até romances históricos. Mais do que "ganhar ou perder", o verdadeiro objetivo do RPG é a colaboração, a criatividade e a diversão de viver uma aventura inesquecível entre amigos.</p>
             </div>
         </section>
 
@@ -238,17 +492,16 @@
             <h2>Por que está tão famoso recentemente?</h2>
 
             <div class="texto">
-                <p>O RPG ganhou muita popularidade recentemente porque as pessoas estão cada vez mais interessadas em experiências que vão além de simplesmente jogar: elas querem criar histórias, interpretar personagens e interagir com outras pessoas de maneira criativa.</p>
+                <p>Embora o RPG de mesa exista desde a década de 1970, ele vive hoje a sua maior onda de popularidade. Esse crescimento aconteceu porque o público moderno busca experiências sociais mais criativas, interativas e que fujam das telas tradicionais.</p>
 
-                <p>Um dos principais motivos é a influência das redes sociais, principalmente TikTok, YouTube e Twitch, onde vídeos de campanhas, personagens, cenas emocionantes e momentos engraçados acabam despertando a curiosidade de quem nunca teve contato com RPG.</p>
+                <p>Três fatores principais explicam esse fenômeno atual:</p>
+                <ul>
+                    <li><strong>O impacto das transmissões ao vivo:</strong> Séries na Twitch e no YouTube transformaram partidas de RPG em verdadeiros espetáculos audiovisuais. No Brasil, o grande marco foi <strong>Ordem Paranormal</strong>, criado pelo streamer Cellbit, que apresentou o hobby para milhões de novos fãs.</li>
+                    <li><strong>Cortes nas redes sociais:</strong> Vídeos curtos no TikTok e Instagram Reels mostrando cenas engraçadas, reviravoltas dramáticas e reações reais dos jogadores despertaram a curiosidade de quem nunca havia jogado.</li>
+                    <li><strong>Influência na cultura pop:</strong> Séries de sucesso como <em>Stranger Things</em> e jogos premiados como <em>Baldur's Gate 3</em> ajudaram a quebrar antigos preconceitos, mostrando que o RPG é um passatempo acessível para qualquer pessoa.</li>
+                </ul>
 
-                <p>Outro fator importante é a popularização dos RPGs de mesa transmitidos pela internet, como campanhas de criadores de conteúdo. Essas produções mostram que o RPG pode envolver drama, comédia, suspense, ação e até histórias extremamente emocionantes.</p>
-
-                <p>Além disso, o RPG permite que as pessoas desenvolvam seus personagens ao longo do tempo, criem vínculos com outros jogadores e participem de comunidades com interesses em comum. Isso faz com que a experiência seja muito mais envolvente do que parece à primeira vista.</p>
-
-                <p>Um grande exemplo desse crescimento no Brasil é Ordem Paranormal, criado por Cellbit, que ajudou a apresentar o RPG para milhares de pessoas e mostrou o potencial desse tipo de entretenimento.</p>
-
-                <p>No fim, o RPG ficou popular porque une algo que muitas pessoas procuram: diversão, liberdade criativa, amizades e a oportunidade de viver histórias incríveis sem precisar sair da própria imaginação.</p>
+                <p>No fim das contas, o RPG conquistou uma nova geração por oferecer algo raro: a liberdade total de ser quem você quiser, fazer novos amigos e criar memórias coletivas usando apenas a imaginação.</p>
             </div>
         </section>
 
@@ -257,80 +510,206 @@
 
             <div class="sistemas">
 
-                <article class="card">
-                    <img src="img/d&d.jpg" alt="Fantasia e aventura">
-                    <div class="card-content">
-                        <h3>Dungeons & Dragons (D&D)</h3>
-                        <p>Um dos sistemas mais conhecidos do mundo. É focado em fantasia medieval, com magias, dragões, monstros, exploração e aventuras épicas.</p>
-                    </div>
-                </article>
+                <!-- Substitua o "#" dentro de href="" pelo link de destino desejado -->
+                <a href="#destino-dnd" class="card-link">
+                    <article class="card">
+                        <img src="img/d&d.jpg" alt="Fantasia e aventura">
+                        <div class="card-content">
+                            <div>
+                                <h3>Dungeons & Dragons (D&D)</h3>
+                                <p>O pioneiro e mais famoso do mundo. Focado em fantasia medieval clássica, com magos, guerreiros, masmorras, dragões e grandes jornadas heroicas.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/OP.jpg" alt="Atmosfera sombria e paranormal">
-                    <div class="card-content">
-                        <h3>Ordem Paranormal RPG</h3>
-                        <p>Criado por Cellbit, mistura investigação, suspense e terror sobrenatural. Os personagens enfrentam criaturas e fenômenos paranormais.</p>
-                    </div>
-                </article>
+                <a href="#destino-ordem" class="card-link">
+                    <article class="card">
+                        <img src="img/OP.jpg" alt="Atmosfera sombria e paranormal">
+                        <div class="card-content">
+                            <div>
+                                <h3>Ordem Paranormal RPG</h3>
+                                <p>Sistema brasileiro criado por Cellbit. Mistura investigação policial, suspense e terror, onde agentes enfrentam criaturas nascidas do medo humano.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/COC.jpg" alt="Mistério e horror">
-                    <div class="card-content">
-                        <h3>Call of Cthulhu</h3>
-                        <p>Inspirado nas obras de H. P. Lovecraft, é conhecido por suas histórias de investigação, mistério, horror e criaturas incompreensíveis.</p>
-                    </div>
-                </article>
+                <a href="#destino-cthulhu" class="card-link">
+                    <article class="card">
+                        <img src="img/COC.jpg" alt="Mistério e horror">
+                        <div class="card-content">
+                            <div>
+                                <h3>Call of Cthulhu</h3>
+                                <p>Baseado nos contos de H. P. Lovecraft. Os jogadores são pessoas comuns investigando cultos antigos e horrores cósmicos que desafiam a sanidade.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/Vmp.png" alt="Atmosfera gótica">
-                    <div class="card-content">
-                        <h3>Vampiro: A Máscara</h3>
-                        <p>Um RPG de horror gótico no qual os jogadores interpretam vampiros, lidando com conflitos políticos, segredos e a luta contra a própria humanidade.</p>
-                    </div>
-                </article>
+                <a href="#destino-vampiro" class="card-link">
+                    <article class="card">
+                        <img src="img/Vmp.png" alt="Atmosfera gótica">
+                        <div class="card-content">
+                            <div>
+                                <h3>Vampiro: A Máscara</h3>
+                                <p>Focado em drama, política e horror urbano. Você interpreta um vampiro tentando sobreviver às intrigas noturnas sem perder sua própria humanidade.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/T20.jpg" alt="Fantasia medieval">
-                    <div class="card-content">
-                        <h3>Tormenta20</h3>
-                        <p>Um sistema brasileiro de fantasia medieval, com deuses, monstros, magia, aventuras e um universo próprio bastante desenvolvido.</p>
-                    </div>
-                </article>
+                <a href="#destino-tormenta" class="card-link">
+                    <article class="card">
+                        <img src="img/T20.jpg" alt="Fantasia medieval">
+                        <div class="card-content">
+                            <div>
+                                <h3>Tormenta20</h3>
+                                <p>O maior RPG de fantasia do Brasil. Possui um universo vibrante cheio de deuses, raças fantásticas, magia intensa e batalhas épicas contra a Tormenta.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/CybRed.jpg" alt="Cidade futurista">
-                    <div class="card-content">
-                        <h3>Cyberpunk RED</h3>
-                        <p>Ambientado em um futuro tecnológico e caótico, com implantes cibernéticos, megacorporações, hackers e muita ação.</p>
-                    </div>
-                </article>
+                <a href="#destino-cyberpunk" class="card-link">
+                    <article class="card">
+                        <img src="img/CybRed.jpg" alt="Cidade futurista">
+                        <div class="card-content">
+                            <div>
+                                <h3>Cyberpunk RED</h3>
+                                <p>Ambientado em um futuro sombrio e tecnológico. Mercenários, hackers e rebeldes usam implantes cibernéticos para enfrentar megacorporações.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
-                <article class="card">
-                    <img src="img/gurps.jpg" alt="Universo de fantasia">
-                    <div class="card-content">
-                        <h3>GURPS</h3>
-                        <p>Um sistema bastante versátil, que permite criar aventuras em praticamente qualquer cenário ou gênero, desde fantasia até ficção científica.</p>
-                    </div>
-                </article>
+                <a href="#destino-gurps" class="card-link">
+                    <article class="card">
+                        <img src="img/gurps.jpg" alt="Universo de fantasia">
+                        <div class="card-content">
+                            <div>
+                                <h3>GURPS</h3>
+                                <p>Um sistema genérico e modular. Suas regras flexíveis permitem jogar em qualquer época ou gênero: velho oeste, ficção científica, super-heróis e muito mais.</p>
+                            </div>
+                            <span class="saiba-mais">Explorar sistema →</span>
+                        </div>
+                    </article>
+                </a>
 
             </div>
         </section>
 
         <section>
             <div class="curiosidade">
-                <h3>✦ Você sabia?</h3>
+                <h3>✦ Você sabia? O que é um "Sistema" de RPG?</h3>
 
-                <p>O sistema é basicamente o conjunto de regras que determina como o RPG funciona. Ele define, por exemplo, como realizar testes de habilidade, resolver combates, calcular danos e determinar se uma ação foi bem-sucedida.</p>
+                <p>Pense no <strong>sistema de RPG</strong> como o motor de um carro ou as regras de um esporte. É o livro de instruções que define como o mundo funciona: quanto de vida um personagem tem, como funciona a magia e qual dado deve ser rolado para acertar um ataque.</p>
 
-                <p>Ou seja, dois RPGs podem contar histórias completamente diferentes, mesmo que ambos sejam jogados da mesma maneira, com dados, personagens e um mestre narrando a aventura.</p>
+                <p>Por isso, existem sistemas específicos para cada clima de história: regras mais letais para jogos de terror, ou regras mais heroicas para aventuras de fantasia.</p>
             </div>
         </section>
 
     </main>
 
+    <!-- BOTÃO FLUTUANTE PARA ABRIR O ROLADOR DE DADOS -->
+    <button class="btn-dados-flutuante" onclick="togglePainelDados()">
+        🎲 Rolar Dados
+    </button>
+
+    <!-- FUNDO ESCURO AO ABRIR O PAINEL -->
+    <div class="overlay-dados" id="overlayDados" onclick="togglePainelDados()"></div>
+
+    <!-- PAINEL LATERAL DIREITO DE DADOS -->
+    <aside class="painel-dados" id="painelDados">
+        <div class="painel-header">
+            <h3>🎲 Mesa de Dados</h3>
+            <button class="btn-fechar" onclick="togglePainelDados()" title="Fechar">&times;</button>
+        </div>
+
+        <div class="visor-resultado">
+            <span class="dado-escolhido" id="labelDado">Escolha um dado abaixo</span>
+            <div class="numero-sorteado" id="resultadoDado">-</div>
+        </div>
+
+        <div class="grid-dados">
+            <button class="btn-dado" onclick="rolarDado(6)">d6</button>
+            <button class="btn-dado" onclick="rolarDado(8)">d8</button>
+            <button class="btn-dado" onclick="rolarDado(10)">d10</button>
+            <button class="btn-dado" onclick="rolarDado(12)">d12</button>
+            <button class="btn-dado" onclick="rolarDado(20)">d20</button>
+            <button class="btn-dado" onclick="rolarDado(100)">d100</button>
+        </div>
+
+        <div class="historico-box">
+            <div class="historico-header">
+                <span>Últimas rolagens</span>
+                <button class="btn-limpar" onclick="limparHistorico()">Limpar</button>
+            </div>
+            <ul class="lista-historico" id="listaHistorico">
+                <!-- Os resultados aparecerão aqui -->
+            </ul>
+        </div>
+    </aside>
+
     <footer>
         <p>RPG e sua história • Um mundo onde a imaginação não tem limites.</p>
     </footer>
+
+    <script>
+        const painel = document.getElementById('painelDados');
+        const overlay = document.getElementById('overlayDados');
+        const labelDado = document.getElementById('labelDado');
+        const resultadoDado = document.getElementById('resultadoDado');
+        const listaHistorico = document.getElementById('listaHistorico');
+
+        // Abre e fecha a aba lateral
+        function togglePainelDados() {
+            painel.classList.toggle('aberto');
+            overlay.classList.toggle('ativo');
+        }
+
+        // Rola o dado selecionado (de 1 até o número de lados)
+        function rolarDado(lados) {
+            const resultado = Math.floor(Math.random() * lados) + 1;
+
+            // Atualiza texto
+            labelDado.textContent = `Resultado do d${lados}`;
+            resultadoDado.textContent = resultado;
+
+            // Efeito visual rápido no número
+            resultadoDado.classList.remove('animar');
+            void resultadoDado.offsetWidth; // Reinicia a animação CSS
+            resultadoDado.classList.add('animar');
+
+            // Adiciona ao histórico
+            adicionarAoHistorico(lados, resultado);
+        }
+
+        function adicionarAoHistorico(lados, resultado) {
+            const item = document.createElement('li');
+            item.innerHTML = `<span>Dado <strong>d${lados}</strong></span> <strong>${resultado}</strong>`;
+            
+            // Insere sempre no topo da lista
+            listaHistorico.prepend(item);
+
+            // Mantém no máximo 10 registros no histórico
+            if (listaHistorico.children.length > 10) {
+                listaHistorico.removeChild(listaHistorico.lastChild);
+            }
+        }
+
+        function limparHistorico() {
+            listaHistorico.innerHTML = '';
+            labelDado.textContent = 'Escolha um dado abaixo';
+            resultadoDado.textContent = '-';
+        }
+    </script>
 
 </body>
 </html>
